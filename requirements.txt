@@ -1,0 +1,2 @@
+streamlit>=1.69
+google-genai>=3.12
