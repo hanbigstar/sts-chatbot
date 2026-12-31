@@ -24,11 +24,7 @@ from pydantic import BaseModel, ValidationError
 TITLE = "AI와 사회 토론방"
 HEADLINE = "AI가 사회에 끼치는 영향,<br>결론은 내가 정해요"
 SUBTITLE = "궁금한 것을 던지면 질문을 함께 좁히고, 근거를 본 뒤 토론해요."
-STARTERS = [
-    "AI가 사회에 끼치는 영향은?",
-    "자율주행 택시가 일자리에 미치는 영향은?",
-    "채용 합격을 AI가 정해도 될까?",
-]
+STARTER = "AI가 사회에 끼치는 영향은?"
 STEPS = ["질문 구체화", "근거와 내 주장", "이해관계자 토론", "주장 다듬기", "최종 결론"]
 FIRST_STEPS = 2  # 앞의 두 순서가 1단계, 나머지가 2단계다.
 STAGES = {"question": 0, "evidence": 1, "setup": 2, "debate": 2, "revise": 3, "done": 4}
@@ -1400,12 +1396,8 @@ def show_welcome():
         f'<div class="welcome"><img src="{SCENE}" alt="말풍선 세 개 그림">'
         f"<h1>{HEADLINE}</h1><p>{SUBTITLE}</p></div>"
     )
-    first, *others = STARTERS
     with st.container(key="start", horizontal_alignment="center"):
-        st.button(first, on_click=say, args=(first,))
-    with st.container(key="starters", horizontal=True, horizontal_alignment="center"):
-        for text in others:
-            st.button(text, on_click=say, args=(text,))
+        st.button(STARTER, on_click=say, args=(STARTER,))
     st.html(
         '<div class="flow"><div><b>1단계</b>질문을 좁히고, 자료를 보고, 내 주장을 세워요</div>'
         "<div><b>2단계</b>이해관계자와 토론하고, 주장을 고쳐 결론을 내요</div></div>"
